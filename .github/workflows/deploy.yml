@@ -70,3 +70,39 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Hostinger has twice reset the domain's A record to its own server, taking the site offline.
+  # This job fails (and GitHub emails a notification) when DNS no longer points to GitHub Pages.
+  # It runs on its own so a DNS problem never blocks a deploy.
+  dns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check DNS points to GitHub Pages
+        run: |
+          domain=$(tr -d '[:space:]' < content/CNAME)
+          fail=0
+          a=$(dig +short "$domain" A @1.1.1.1 | sort)
+          echo "A records for $domain:"; echo "$a"
+          if [ -z "$a" ]; then echo "::error::$domain has no A record"; fail=1; fi
+          for ip in $a; do
+            case "$ip" in
+              185.199.10[8-9].153|185.199.11[0-1].153) ;;
+              *) echo "::error::$domain A record $ip is not a GitHub Pages address (185.199.108-111.153). Fix it in the Hostinger DNS panel."; fail=1 ;;
+            esac
+          done
+          aaaa=$(dig +short "$domain" AAAA @1.1.1.1)
+          for ip in $aaaa; do
+            case "$ip" in
+              2606:50c0:800[0-3]::153) ;;
+              *) echo "::error::$domain AAAA record $ip is not a GitHub Pages address."; fail=1 ;;
+            esac
+          done
+          www=$(dig +short "www.$domain" CNAME @1.1.1.1)
+          echo "www CNAME: $www"
+          if [ "$www" != "tud-amr.github.io." ]; then echo "::error::www.$domain should be a CNAME to tud-amr.github.io"; fail=1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://$domain/" || true)
+          echo "https://$domain/ returned $code"
+          if [ "$code" != "200" ]; then echo "::error::https://$domain/ returned HTTP $code"; fail=1; fi
+          exit $fail
