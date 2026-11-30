@@ -7,10 +7,10 @@ description: >- # >- this means to ignore newlines until next field. This is the
   In this project, interactions of mobile robots and humans is key. This concept is considered on multiple spatio-temporal granularities ranging from individual interactions to the macro interaction of a robot fleet with humans, and from short term (local) to long term (global) effects of the interaction. 
 image: /assets/images/projects/interact/INTERACT_picture.png
 links: # If you have a website for the project, repos, etc. put it here.
+    - name: "Github: Software for dinova"
+      url: "https://github.com/INTERACT-tud-amr/dinova"
     - name: "Github: Fabrics Implementation"
       url: "https://github.com/tud-amr/fabrics"
-    - name: "Github: multi-agent fabrics"
-      url: "https://github.com/tud-amr/multi-robot-fabrics"
 fundings: This project has received funding from the European Union through an ERC Starting Grant.
 people: # If you put your name in the same way you have it in your _people entry, your preferred link will be added. extra_info is optional.
     - name: Saray Bakker 
@@ -99,10 +99,11 @@ Two examples are shown below: (1) a pick-and-place problem (move, pick, move, pl
   </div>
 </div>
 
-### Motion planning and control (rename, Saray)
+### Motion planning in dynamic environments
+We develop motion planning methods for mobile manipulators operating in environments shared with humans and other robots. Our research explores dynamical-system-based approaches that integrate geometric motion planning, predictive planning, and learning from human demonstrations to generate adaptive, task-specific whole-body motions.
+We build on [Geometric Fabrics](https://github.com/tud-amr/fabrics) to generate whole-body motions, extending them towards task-horizon planning ([G3F](https://autonomousrobots.nl/paper_websites/g3f)) and the integration of learning from human demonstrations ([TamedPUMA](https://autonomousrobots.nl/paper_websites/pumafabrics)). We also investigate methods for designing and coupling dynamical systems across different geometric spaces, while leveraging geometric representations to learn task-specific motions from limited demonstration data ([CDSM](https://arxiv.org/pdf/2603.05268)). Beyond individual robot behavior, our research addresses collaborative settings in which multiple mobile manipulators adapt their actions to achieve a shared objective ([CALDS](https://arxiv.org/abs/2611.21198)).
 
-
-We also model interactions between agents with game theory. Details can be found [here](https://autonomousrobots.nl/projects/game-theoretic-mp).
+<!-- We also model interactions between agents with game theory. Details can be found [here](https://autonomousrobots.nl/projects/game-theoretic-mp). -->
 
 <!-- One recent contribution from this project has been development of task and motion planning (TAMP) algorithms which are used in robotic systems to autonomously decide the high-level actions along with the associated motions. Previous research into TAMP algorithms have several simplifications and often do not account for robot dynamics or issues with low-level controllers. This project uses GPU based physics simulators to find high-quality realizations which can be directly implemented in the real system as it accounts for robot dynamics. Experimental results validated the effectiveness of this algorithm for a pick and place task while finding low-cost feasible solutions in 1-2 minutes. 
 
